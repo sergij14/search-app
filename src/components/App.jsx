@@ -7,6 +7,7 @@ export default function App() {
   const {
     results,
     setResults,
+    highlight,
     initialData,
     searchFields,
     searchFieldsOptions,
@@ -17,7 +18,7 @@ export default function App() {
     <div className={styles.container}>
       <SearchForm {...{ ...searchProps, searchFields, searchFieldsOptions }} />
       <SearchResults
-        {...{ searchFieldsOptions, results, setResults, initialData }}
+        {...{ searchFieldsOptions, results, setResults, initialData, highlight }}
       />
     </div>
   );

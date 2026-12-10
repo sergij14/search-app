@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "test": "vitest",
+    "bench": "node bench/search.bench.js",
     "preview": "vite preview"
   },
   "dependencies": {

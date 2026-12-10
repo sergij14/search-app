@@ -9,6 +9,7 @@ export const FETCH_ENDPOINTS = [
 
 export const useApp = () => {
   const [results, setResults] = useState();
+  const [matches, setMatches] = useState(new Set());
   const [initialData, setInitialData] = useState();
   const [searchService, setSearchService] = useState();
   const [suggestions, setSuggestions] = useState([]);
@@ -23,9 +24,7 @@ export const useApp = () => {
       return setResults(undefined);
     }
     setSuggestions(
-      (searchService?.search(term).suggestions || []).map((value) => ({
-        value,
-      }))
+      (searchService?.suggest(term) || []).map((value) => ({ value }))
     );
   };
 
@@ -34,14 +33,11 @@ export const useApp = () => {
       return setResults(undefined);
     }
 
-    const { results: searchResults } = searchService.search(queryString);
+    const { results: searchResults, matches: searchMatches } =
+      searchService.search(queryString);
 
-    setResults(
-      searchResults.map(({ index, metadata: { preview } }) => ({
-        ...initialData[index],
-        preview,
-      }))
-    );
+    setResults(searchResults.map(({ index }) => initialData[index]));
+    setMatches(searchMatches);
   };
 
   useEffect(() => {
@@ -74,8 +70,16 @@ export const useApp = () => {
     }
   }, [minCharsCount, searchFields, initialData, endpoint]);
 
+  // Highlights are computed per rendered card, so a search that matches
+  // thousands of items only does this work for the page on screen.
+  const highlight = (text) =>
+    results && searchService
+      ? searchService.highlight(text, matches)
+      : [{ text: String(text), match: false }];
+
   return {
     results,
+    highlight,
     initialData,
     suggestions,
     searchFields,

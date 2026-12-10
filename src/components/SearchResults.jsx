@@ -5,6 +5,7 @@ export default function SearchResults({
   results,
   initialData,
   setResults,
+  highlight,
 }) {
   return (
     <>
@@ -34,12 +35,11 @@ export default function SearchResults({
                   <Typography.Text style={{ fontWeight: "bold", fontSize: 16 }}>
                     {value}:
                   </Typography.Text>
-                  <p
-                    dangerouslySetInnerHTML={{
-                      __html: item.preview?.[value] || item[value],
-                    }}
-                    style={{ margin: "0" }}
-                  />
+                  <p style={{ margin: "0" }}>
+                    {highlight(item[value] ?? "").map(({ text, match }, i) =>
+                      match ? <mark key={i}>{text}</mark> : text
+                    )}
+                  </p>
                 </div>
               ))}
             </Card>
